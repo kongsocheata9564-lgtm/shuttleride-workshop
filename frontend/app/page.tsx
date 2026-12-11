@@ -1,11 +1,10 @@
 
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
   BusFront,
-  CalendarDays,
   Clock3,
-  MapPin,
   ShieldCheck,
   Ticket,
   Users,
@@ -14,70 +13,82 @@ import {
 import SiteHeader from "@/src/components/common/SiteHeader";
 import SiteFooter from "@/src/components/common/SiteFooter";
 
-const popularRoutes = [
-  {
-    from: "Zurich",
-    to: "Geneva",
-    duration: "3h 00m",
-    price: "CHF 35",
-  },
-  {
-    from: "Bern",
-    to: "Lucerne",
-    duration: "1h 15m",
-    price: "CHF 20",
-  },
-  {
-    from: "Basel",
-    to: "Zurich",
-    duration: "1h 10m",
-    price: "CHF 18",
-  },
-];
-
 const benefits = [
   {
-    icon: Ticket,
     title: "Easy Booking",
-    description: "Book your shuttle tickets online in just a few simple steps.",
+    description:
+      "Book your shuttle tickets online in just a few simple steps.",
+    icon: Ticket,
   },
   {
-    icon: ShieldCheck,
     title: "Secure Booking",
-    description: "Enjoy a convenient booking experience with reliable service.",
+    description:
+      "Enjoy a convenient booking experience with reliable service.",
+    icon: ShieldCheck,
   },
   {
-    icon: Clock3,
     title: "Save Your Time",
-    description: "Find your trips and check schedules without visiting a station.",
+    description:
+      "Find your trips and check schedules without visiting a station.",
+    icon: Clock3,
   },
 ];
 
-export default function Home() {
+const routes = [
+  {
+    from: "Phnom Penh",
+    to: "Siem Reap",
+    duration: "5h 30m",
+    fare: "$12",
+    destination: "Angkor Wat",
+    image: "/images/angkor-wat.jpg",
+  },
+  {
+    from: "Sihanoukville",
+    to: "Phnom Penh",
+    duration: "3h 00m",
+    fare: "$10",
+    destination: "Cambodian Coast",
+    image: "/images/sihanoukville.jpg",
+  },
+  {
+    from: "Phnom Penh",
+    to: "Kampot",
+    duration: "3h 00m",
+    fare: "$9",
+    destination: "Kampot",
+    image: "/images/kampot.jpg",
+  },
+];
+
+export default function HomePage() {
   return (
     <>
       <SiteHeader />
 
-      <main className="flex-1">
-
+      <main>
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-brand-50">
-          <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 lg:grid-cols-2 lg:px-8 lg:py-28">
-
-            <div>
-              <span className="mb-6 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-brand-700 shadow-sm">
-                <BusFront size={17} />
+        <section className="relative overflow-hidden bg-[#eff7f0]">
+          <div className="mx-auto grid min-h-[520px] max-w-7xl items-center lg:grid-cols-[43%_57%]">
+            {/* Hero Text */}
+            <div className="relative z-20 px-6 py-14 sm:px-10 lg:py-16 lg:pl-12 lg:pr-0">
+              <span className="inline-flex rounded-full border border-brand-200 bg-white/80 px-4 py-2 text-xs font-bold uppercase tracking-wider text-brand-800">
                 Your Journey Starts Here
               </span>
 
-              <h1 className="max-w-xl text-4xl font-extrabold leading-tight tracking-tight text-brand-900 sm:text-5xl lg:text-6xl">
+              <h1 className="mt-7 text-5xl font-extrabold leading-[1.08] tracking-tight text-brand-900 sm:text-6xl">
                 Travel smarter.
-                <span className="block text-brand-600">
-                  Travel with SwiftRide.
-                </span>
+                <br />
+                Travel with
+                <br />
+                <span className="text-brand-600">SwiftRide.</span>
               </h1>
 
-              <p className="mt-6 max-w-lg text-base leading-8 text-gray-600">
+              <p className="mt-5 text-xl font-bold leading-snug text-brand-900">
+                Travel comfortably across Cambodia.
+              </p>
+
+              <p className="mt-4 max-w-md text-base leading-7 text-gray-600">
                 Discover convenient shuttle bus trips, choose your seats,
                 and book your next journey with ease.
               </p>
@@ -85,229 +96,227 @@ export default function Home() {
               <div className="mt-8 flex flex-wrap gap-4">
                 <Link
                   href="/trips"
-                  className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3.5 font-semibold text-white shadow-lg shadow-brand-600/20 transition hover:bg-brand-700"
+                  className="inline-flex items-center gap-2 rounded-xl bg-brand-700 px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-800"
                 >
                   Explore Trips
-                  <ArrowRight size={19} />
+                  <ArrowRight size={18} />
                 </Link>
 
                 <Link
                   href="/login"
-                  className="rounded-xl border border-brand-200 bg-white px-6 py-3.5 font-semibold text-brand-800 transition hover:bg-brand-50"
+                  className="rounded-xl border border-brand-400 bg-white px-6 py-3.5 text-sm font-bold text-brand-800 transition hover:bg-brand-50"
                 >
                   Sign In
                 </Link>
               </div>
             </div>
 
-            {/* Hero visual */}
-            <div className="relative flex min-h-[320px] items-center justify-center rounded-3xl bg-gradient-to-br from-brand-200 via-brand-100 to-white p-8 sm:min-h-[400px]">
+            {/* Large Cambodian Bus Image */}
+            <div
+              role="img"
+              aria-label="SwiftRide coach bus near Angkor Wat in Cambodia"
+              className="relative min-h-[300px] bg-cover bg-center sm:min-h-[400px] lg:absolute lg:inset-y-0 lg:right-0 lg:min-h-full lg:w-[59%]"
+              style={{
+                backgroundImage:
+                  "url('/images/cambodia-swiftride-bus.png')",
+              }}
+            >
+              {/* Blend image into hero background */}
+              <div className="absolute inset-0 bg-gradient-to-r from-[#eff7f0] via-[#eff7f0]/30 to-transparent" />
 
-              <div className="absolute right-8 top-8 h-24 w-24 rounded-full bg-white/60" />
-
-              <div className="relative w-full max-w-md rounded-3xl border border-white bg-white p-8 shadow-xl">
-                <div className="mb-8 flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-gray-500">Your next journey</p>
-                    <h2 className="mt-1 text-xl font-bold text-brand-900">
-                      Travel comfortably
-                    </h2>
-                  </div>
-
-                  <div className="rounded-xl bg-brand-50 p-3 text-brand-600">
-                    <BusFront size={28} />
-                  </div>
-                </div>
-
-                <div className="space-y-6">
-                  <div className="flex items-center gap-4">
-                    <div className="rounded-full bg-brand-100 p-3 text-brand-700">
-                      <MapPin size={21} />
-                    </div>
-                    <div>
-                      <p className="text-xs text-gray-500">Departure</p>
-                      <p className="font-bold text-gray-800">Zurich, Switzerland</p>
-                    </div>
-                  </div>
-
-                  <div className="ml-6 h-8 border-l-2 border-dashed border-brand-300" />
-
-                  <div className="flex items-center gap-4">
-                    <div className="rounded-full bg-brand-100 p-3 text-brand-700">
-                      <MapPin size={21} />
-                    </div>
-                    <div>
-                      <p className="text-xs text-gray-500">Destination</p>
-                      <p className="font-bold text-gray-800">Geneva, Switzerland</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-8 flex items-center justify-between border-t border-gray-100 pt-5">
-                  <span className="text-sm text-gray-500">Your journey awaits</span>
-                  <span className="font-bold text-brand-700">SwiftRide</span>
-                </div>
+              <div className="absolute bottom-6 right-6 rounded-xl border border-white/30 bg-black/40 px-5 py-3 text-white backdrop-blur-sm">
+                <p className="text-xs font-medium text-white/80">
+                  Discover Cambodia
+                </p>
+                <p className="mt-1 font-bold">
+                  Your next journey awaits
+                </p>
               </div>
             </div>
-
           </div>
         </section>
 
-        {/* Booking introduction */}
-        <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
-          <div className="mb-10 text-center">
-            <span className="text-sm font-bold uppercase tracking-widest text-brand-600">
-              Simple and convenient
-            </span>
+        {/* Why Choose SwiftRide */}
+        <section className="px-5 py-16 lg:px-8">
+          <div className="mx-auto max-w-7xl">
+            <div className="text-center">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-700">
+                Simple and Convenient
+              </p>
 
-            <h2 className="mt-3 text-3xl font-bold text-brand-900">
-              Why Choose SwiftRide?
-            </h2>
+              <h2 className="mt-3 text-3xl font-extrabold text-brand-900 sm:text-4xl">
+                Why Choose SwiftRide?
+              </h2>
 
-            <p className="mx-auto mt-4 max-w-xl text-gray-500">
-              Everything you need to plan your shuttle bus journey in one place.
-            </p>
-          </div>
+              <p className="mt-3 text-gray-600">
+                Everything you need to plan your shuttle bus journey in one
+                place.
+              </p>
+            </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
-            {benefits.map((benefit) => {
-              const Icon = benefit.icon;
+            <div className="mt-10 grid gap-5 md:grid-cols-3">
+              {benefits.map((benefit) => {
+                const Icon = benefit.icon;
 
-              return (
-                <div
-                  key={benefit.title}
-                  className="rounded-2xl border border-gray-100 bg-white p-7 transition hover:border-brand-200 hover:shadow-lg"
-                >
-                  <div className="mb-5 inline-flex rounded-xl bg-brand-50 p-4 text-brand-600">
-                    <Icon size={27} />
-                  </div>
+                return (
+                  <article
+                    key={benefit.title}
+                    className="rounded-2xl border border-gray-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+                  >
+                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
+                      <Icon size={28} />
+                    </span>
 
-                  <h3 className="text-lg font-bold text-brand-900">
-                    {benefit.title}
-                  </h3>
+                    <h3 className="mt-5 text-lg font-bold text-gray-900">
+                      {benefit.title}
+                    </h3>
 
-                  <p className="mt-3 text-sm leading-7 text-gray-500">
-                    {benefit.description}
-                  </p>
-                </div>
-              );
-            })}
+                    <p className="mt-2 text-sm leading-7 text-gray-600">
+                      {benefit.description}
+                    </p>
+                  </article>
+                );
+              })}
+            </div>
           </div>
         </section>
 
-        {/* Popular Routes */}
-        <section id="routes" className="bg-gray-50 py-16">
-          <div className="mx-auto max-w-7xl px-5 lg:px-8">
-
-            <div className="flex flex-wrap items-end justify-between gap-4">
+        {/* Popular Cambodian Routes */}
+        <section
+          id="popular-routes"
+          className="bg-[#f7faf7] px-5 py-16 lg:px-8"
+        >
+          <div className="mx-auto max-w-7xl">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <span className="text-sm font-bold uppercase tracking-widest text-brand-600">
-                  Discover destinations
-                </span>
+                <p className="text-xs font-bold uppercase tracking-widest text-brand-700">
+                  Discover Destinations
+                </p>
 
-                <h2 className="mt-3 text-3xl font-bold text-brand-900">
+                <h2 className="mt-2 text-3xl font-extrabold text-brand-900 sm:text-4xl">
                   Popular Routes
                 </h2>
 
-                <p className="mt-3 text-gray-500">
-                  Explore some example shuttle routes.
+                <p className="mt-2 text-gray-600">
+                  Explore example shuttle routes across Cambodia.
                 </p>
               </div>
 
               <Link
                 href="/trips"
-                className="inline-flex items-center gap-2 font-semibold text-brand-700 hover:text-brand-900"
+                className="inline-flex items-center gap-2 text-sm font-bold text-brand-700 transition hover:text-brand-900"
               >
                 Explore all trips
-                <ArrowRight size={18} />
+                <ArrowRight size={17} />
               </Link>
             </div>
 
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
-              {popularRoutes.map((route) => (
-                <div
+            <div className="mt-9 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {routes.map((route) => (
+                <article
                   key={`${route.from}-${route.to}`}
-                  className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm"
+                  className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
-                      Popular route
+                  {/* Real Cambodia Destination Image */}
+                  <div className="relative h-36 overflow-hidden">
+                    <Image
+                      src={route.image}
+                      alt={`${route.destination}, Cambodia`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition duration-500 hover:scale-105"
+                    />
+
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+
+                    <div className="absolute bottom-4 left-5">
+                      <p className="text-xs font-bold uppercase tracking-widest text-white/90">
+                        {route.destination}
+                      </p>
+
+                      <p className="mt-1 text-lg font-extrabold text-white">
+                        Cambodia
+                      </p>
+                    </div>
+
+                    <BusFront
+                      size={27}
+                      strokeWidth={1.7}
+                      className="absolute right-5 top-5 text-white drop-shadow-md"
+                    />
+                  </div>
+
+                  <div className="p-5">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-brand-700">
+                      Popular Route
                     </span>
 
-                    <BusFront className="text-brand-500" size={23} />
-                  </div>
-
-                  <div className="my-7 flex items-center gap-3">
-                    <div className="flex-1">
-                      <p className="text-xs text-gray-400">From</p>
-                      <p className="mt-1 text-lg font-bold text-gray-800">
-                        {route.from}
-                      </p>
+                    <div className="mt-4 flex items-center justify-between text-xs text-gray-500">
+                      <span>From</span>
+                      <span>To</span>
                     </div>
 
-                    <ArrowRight className="text-brand-500" size={20} />
+                    <div className="mt-1 flex items-center justify-between gap-2 text-base font-bold text-gray-900">
+                      <span>{route.from}</span>
 
-                    <div className="flex-1">
-                      <p className="text-xs text-gray-400">To</p>
-                      <p className="mt-1 text-lg font-bold text-gray-800">
-                        {route.to}
-                      </p>
+                      <ArrowRight
+                        size={17}
+                        className="shrink-0 text-brand-600"
+                      />
+
+                      <span>{route.to}</span>
                     </div>
-                  </div>
 
-                  <div className="flex items-center justify-between border-t border-gray-100 pt-5">
-                    <div>
-                      <p className="flex items-center gap-1 text-xs text-gray-500">
-                        <Clock3 size={14} />
-                        Duration
-                      </p>
-                      <p className="mt-1 font-semibold text-gray-700">
+                    <div className="mt-5 flex items-center justify-between border-t border-gray-100 pt-4 text-sm">
+                      <span className="flex items-center gap-2 text-gray-500">
+                        <Clock3 size={16} />
                         {route.duration}
-                      </p>
-                    </div>
+                      </span>
 
-                    <div className="text-right">
-                      <p className="text-xs text-gray-500">Example fare</p>
-                      <p className="mt-1 text-lg font-bold text-brand-700">
-                        {route.price}
-                      </p>
+                      <span className="font-extrabold text-brand-800">
+                        {route.fare}
+                      </span>
                     </div>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
 
-            <p className="mt-5 text-xs text-gray-400">
+            <p className="mt-5 text-xs text-gray-500">
               Demonstration data only. Actual routes, schedules and prices
               will come from the backend API.
             </p>
           </div>
         </section>
 
-        {/* About Section */}
-        <section id="about" className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
-          <div className="rounded-3xl bg-brand-900 px-7 py-12 text-center text-white sm:px-12">
-            <Users className="mx-auto mb-5 text-brand-300" size={35} />
+        {/* Call to Action */}
+        <section
+          id="about"
+          className="px-5 py-16 lg:px-8"
+        >
+          <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl bg-gradient-to-r from-brand-100 to-[#e8f2e9] px-6 py-14 text-center sm:px-12">
+            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-brand-700">
+              <Users size={28} />
+            </span>
 
-            <h2 className="text-3xl font-bold">
+            <h2 className="mt-5 text-3xl font-extrabold text-brand-900">
               Ready for your next journey?
             </h2>
 
-            <p className="mx-auto mt-4 max-w-xl leading-7 text-green-100/80">
+            <p className="mx-auto mt-3 max-w-2xl leading-7 text-gray-600">
               Start exploring shuttle bus journeys and enjoy a simpler
               booking experience with SwiftRide.
             </p>
 
             <Link
               href="/trips"
-              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 font-semibold text-brand-800 transition hover:bg-brand-50"
+              className="mt-7 inline-flex items-center gap-2 rounded-xl bg-brand-700 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-brand-800"
             >
               Find Your Trip
               <ArrowRight size={18} />
             </Link>
           </div>
         </section>
-
       </main>
 
       <SiteFooter />
